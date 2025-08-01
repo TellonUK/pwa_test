@@ -1,0 +1,148 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+h1 {
+    text-align: center;
+    color: #4A90E2;
+    margin-bottom: 20px;
+}
+
+.status {
+    text-align: center;
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status.online {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.status.offline {
+    background-color: #f44336;
+    color: white;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#numberInput {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#addButton {
+    padding: 12px 24px;
+    background-color: #4A90E2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#addButton:hover {
+    background-color: #357ABD;
+}
+
+.numbers-list {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.numbers-list h3 {
+    margin-bottom: 15px;
+    color: #666;
+}
+
+.number-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.number-item:last-child {
+    border-bottom: none;
+}
+
+.number-value {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.number-meta {
+    font-size: 12px;
+    color: #999;
+}
+
+.unsynced {
+    color: orange;
+    margin-left: 5px;
+}
+
+.sync-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #FF9800;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.sync-button:hover {
+    background-color: #F57C00;
+}
+
+.sync-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.sync-count {
+    font-size: 14px;
+}
+
+#numbersContainer:empty::after {
+    content: "No numbers yet. Add one above!";
+    color: #999;
+    font-style: italic;
+    display: block;
+    text-align: center;
+    padding: 20px;
+}

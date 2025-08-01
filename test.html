@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PWA Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <h1>Offline Test</h1>
+    <p id="status">Loading...</p>
+    <button onclick="addTest()">Add Test Number</button>
+    <div id="numbers"></div>
+    
+    <script>
+        console.log('Script starting...');
+        
+        let numbers = JSON.parse(localStorage.getItem('testNumbers') || '[]');
+        
+        function updateDisplay() {
+            document.getElementById('numbers').innerHTML = numbers.map(n => 
+                `<div>${n.value} - ${n.timestamp}</div>`
+            ).join('');
+            document.getElementById('status').textContent = 
+                navigator.onLine ? 'Online' : 'Offline' + ` (${numbers.length} numbers)`;
+        }
+        
+        function addTest() {
+            const num = { 
+                value: Math.floor(Math.random() * 100), 
+                timestamp: new Date().toISOString() 
+            };
+            numbers.push(num);
+            localStorage.setItem('testNumbers', JSON.stringify(numbers));
+            updateDisplay();
+            console.log('Added:', num);
+        }
+        
+        updateDisplay();
+        console.log('Script loaded successfully');
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Sync PWA</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#4A90E2">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Number Sync</h1>
+        <div class="status" id="status">Checking connection...</div>
+        
+        <div class="input-group">
+            <input type="number" id="numberInput" placeholder="Enter a number" step="any">
+            <button id="addButton">Add Number</button>
+        </div>
+        
+        <div class="numbers-list" id="numbersList">
+            <h3>Your Numbers</h3>
+            <div id="numbersContainer"></div>
+        </div>
+        
+        <button id="syncButton" class="sync-button">
+            <span id="syncText">Sync Now</span>
+            <span id="syncCount" class="sync-count"></span>
+        </button>
+    </div>
+    
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js');
+        }
+    </script>
+</body>
+</html>
